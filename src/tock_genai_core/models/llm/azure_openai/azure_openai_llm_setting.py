@@ -11,7 +11,7 @@ Authors:
     * Luigi Bokalli: luigi.bokalli@partnre.com
     * Noé Chabanon: noe.chabanon@partnre.com
 """
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import Field
 
@@ -35,6 +35,8 @@ class AzureOpenAILLMSetting(BaseLLMSetting):
         AzureOpenAI API version
     deployment: str
         Deployment name
+    reasoning_effort: Optional[str]
+        Constrains reasoning effort for reasoning models (default: None)
     """
 
     provider: Literal[LLMProvider.AzureOpenAI] = Field(
@@ -43,3 +45,13 @@ class AzureOpenAILLMSetting(BaseLLMSetting):
     api_base: str = Field(description="Base endpoint of AzureOpenAI API.")
     api_version: str = Field(description="AzureOpenAI API version.", examples=["2023-05-15"])
     deployment: str = Field(description="Deployment name.")
+    reasoning_effort: Optional[str] = Field(
+        description=(
+            "Constrains reasoning effort for reasoning models (e.g. OpenAI o-series, gpt-5, gpt-6 "
+            "Sol/Luna/Astra). Accepted values depend on the model (e.g. 'minimal'/'low'/'medium'/'high' "
+            "for gpt-5, 'none'/'low'/'medium'/'high'/'xhigh'/'max' for gpt-6) and are validated by the "
+            "underlying API, not here. Leave unset for non-reasoning models."
+        ),
+        default=None,
+        examples=["medium", "high"],
+    )
