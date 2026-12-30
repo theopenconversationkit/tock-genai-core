@@ -88,6 +88,7 @@ Il est résolu automatiquement de la façon suivante :
         provider: Literal[EMProvider.Vllm]
         model: str
     ```
+    `api_base` est l'adresse du serveur vLLM avec son `/v1`, comme pour `VllmSetting` (exemple : `http://vllm.example.com/v1`).
 
 
     ```
